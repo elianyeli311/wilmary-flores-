@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <audio id="pageSound" src="page-flip-02.mp3"></audio>
+  <audio id="back" src="ka.mp3" loop></audio>
+  
+  <title>my wife favorites flowers</title>
+</head>
+
+<body>
+  <button id="musicBtn"></button>
+  <div class="flipbook">
+
+    <div class="hard">
+      <small >💐Veamos algunas de tus flores favoritas y sus propiedades💐</small>
+      <small >las que yo te regale tienen un corazón ❤️ :)</small>
+    </div>
+
+    <div class="hard"></div>
+
+    <div class="page">
+      <img src="ger.png" class="img" />
+      <small  class="bold"> Gerberas </small>
+      <small>Flores alegres y coloridas que fortalecen el sistema inmunológico y llenan de optimismo cada día.</small>
+
+    </div>
+
+    <div class="page">
+      <img src="pionas.jpg" class="img" />
+      <small class="bold"> Peonías </small>
+      <small>Sus pétalos suaves y aromáticos calman nervios y dolores, trayendo paz y serenidad en infusiones delicadas.</small>
+    </div>
+
+    <div  class="page">
+      <img src="sakura.png" class="img" />
+      <small  class="bold"> Flor de cerezo </small>
+      <small>Flor de esperanza y juventud, rejuvenece y revitaliza, como un sorbo de vitalidad en cada infusión.</small>
+    </div>
+
+    <div class="page">
+      <img src="spider.png" class="img" />
+      <small class="bold"> Lirios araña rojos </small>
+      <small>Flor etérea y delicada, reduce inflamaciones y calma dolores en una infusión llena de magia y gracia.</small>
+    </div>
+
+    <div  class="page">
+      <img src="car.png" class="img" />
+      <small  class="bold"> Claveles  ❤️</small>
+      <small>Coloridos y aromáticos, alivian dolores y calman molestias, llenando de alegría y bienestar.</small>
+    </div>
+
+    <div  class="page">
+      <img src="lavanda.png" class="img" />
+      <small  class="bold"> lavanda  ❤️</small>
+      <small>Reina de la tranquilidad, su aroma y propiedades sedantes envuelven en calma y paz interior.</small>
+    </div>
+
+    <div  class="page">
+      <img src="orquidea.png" class="img" />
+      <small  class="bold"> Orquideas </small>
+      <small>Exóticas y estimulantes, elevan la energía, trayendo fuerza y gracia en cada taza.</small>
+    </div>
+
+    <div  class="page">
+      <img src="roses.png" class="img" />
+      <small  class="bold"> Rosas </small>
+      <small>
+        Símbolos de amor y calma, sus pétalos en infusión relajan el alma y alivian el estrés, envolviendo el corazón en dulzura.
+      </small>
+    </div>
+
+    <div  class="page">
+      <img src="lv.png" class="img" />
+      <small  class="bold"> Lirios del valle ❤️ </small>
+      <small>Pequeñas campanas blancas que limpian y revitalizan, infundiendo pureza y alivio en cada sorbo.</small>
+    </div>
+
+    <div  class="page">
+      <img src="lilis.png" class="img" />
+      <small  class="bold">Lirios  ❤️</small>
+      <small>Sus fragantes racimos susurran sueños tranquilos, ayudando a aliviar el insomnio con su suave sedación.</small>
+    </div>
+
+    <div  class="page">
+     <img src="tilip.png" class="img" />
+      <small  class="bold">  Tulipanes  ❤️</small>
+      <small>Y por ultimo y mas importante tus favoritas los tulipanes, elegantes y vibrantes, inspiran bienestar y esperanza, con su belleza que revitaliza el espíritu en pequeñas dosis.</small>
+
+    </div>
+ 
+    <div class="pagina">
+     
+  <div class="pic-grid">
+    <img src="1.jpg" class="pic" />
+    <img src="2.jpg" class="pic" />
+    <img src="3.jpg" class="pic" />
+    <img src="4.jpg" class="pic" />
+  </div>
+  <small>❤️tus tulipanes que te di el 20 de enero🌷 , los tulipanes y lavanda del 4 de mayo y y los claveles con lirios del 30 de mayo❤️💐</small>
+</div>
+
+    <div class="hard"></div>
+    <div class="hard"> <small class="fi">~ your wife</small></div>
+
+  </div>
+
+  <script src="jquery.js"></script>
+  <script src="turn.js"></script>
+
+<script>
+  $(".flipbook").turn({
+    when: {
+      turning: function(event, page, view) {
+        // Hay 13 páginas de contenido + 1 hard cover al final (total 15 divs)
+        // Solo reproduce el sonido si la página no tiene clase .hard
+        var $target = $(".flipbook").children().eq(page - 1);
+        if (!$target.hasClass("hard")) {
+          document.getElementById('pageSound').play();
+        }
+      }
+    },
+    pages: 15 // 13 páginas de contenido + 2 hard covers (ajusta según tus divs .hard)
+  });
+</script>
+<script>
+const musicBtn = document.getElementById('musicBtn');
+const backAudio = document.getElementById('back');
+let isPlaying = false;
+
+musicBtn.addEventListener('click', function() {
+  if (!isPlaying) {
+    backAudio.play();
+    musicBtn.classList.add('playing');
+    isPlaying = true;
+  } else {
+    backAudio.pause();
+    musicBtn.classList.remove('playing');
+    isPlaying = false;
+  }
+});
+</script>
+  
+</body>
+
+</html>
